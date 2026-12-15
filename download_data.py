@@ -5,6 +5,7 @@ Two free public sources, no API keys:
   rates   the 10-year Treasury yield, FRED series DGS10, in percent per year
 """
 import pandas as pd
+import os
 import yfinance as yf
 
 # Eight large caps from different industries, plus the S&P 500 ETF as a reference.
@@ -17,6 +18,7 @@ YIELD_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
 
 
 def main():
+    os.makedirs("data/raw", exist_ok=True)
     prices = yf.download(
         HOLDINGS + [BENCHMARK], start=START, end=END, auto_adjust=True, progress=False
     )["Close"]
