@@ -17,6 +17,7 @@ The rate backdrop is the 10-year Treasury yield (FRED DGS10) on the day the
 market peaked and on the day it bottomed.
 """
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -95,6 +96,7 @@ def episode_row(prices, name, episode):
 
 
 def main():
+    os.makedirs("data/processed", exist_ok=True)
     prices, yields = load()
     returns = prices.pct_change().dropna()
     portfolio = equal_weight_portfolio(returns)
