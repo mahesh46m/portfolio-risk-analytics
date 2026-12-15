@@ -95,7 +95,7 @@ python analyze.py          # the drawdowns, captures and recovery days into data
 python make_charts.py      # the three charts into charts/
 ```
 
-A clean run takes about 12 seconds and needs an internet connection for the two public data sources. Raw downloads are not committed; the processed numbers and the charts are, so every figure in this README can be checked without running anything.
+A clean run takes about 12 seconds and needs an internet connection for the two public data sources. Raw downloads and the processed outputs are not committed; a run writes them, and the charts are committed so the figures above render here. Every number in this README comes from `data/processed/metrics.json`, which the run produces.
 
 ## Files
 
@@ -104,7 +104,7 @@ A clean run takes about 12 seconds and needs an internet connection for the two 
 | `download_data.py` | Fetches adjusted closes and the 10-year Treasury yield |
 | `analyze.py` | Drawdown detection, capture, recovery, one small function each |
 | `make_charts.py` | The three charts, from the saved outputs |
-| `data/processed/metrics.json` | Every number quoted above |
-| `data/processed/downside_summary.csv` | The results table |
+| `data/processed/metrics.json` | Every number quoted above, written by `analyze.py` |
+| `data/processed/downside_summary.csv` | The results table, written by `analyze.py` |
 
 Built by Mahesh M.
