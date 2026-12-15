@@ -1,5 +1,6 @@
 """Draw the three charts in the README, from the files analyze.py writes."""
 import json
+import os
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -98,6 +99,7 @@ def tradeoff_scatter(table):
 
 
 def main():
+    os.makedirs("charts", exist_ok=True)
     prices, table, metrics = load()
     drawdown_map(prices, metrics)
     stability_scatter(table, metrics)
